@@ -1,0 +1,100 @@
+/* m.javier.games: the phone site. Light: a soft grey page with white link cards; dark (below): a near-black page with dark grey cards. */
+:root {
+    --paper: #ececec; --card: #fff;
+    --ink: #141414; --ink-soft: #6a6a6a; --ghost: #a8a8a8; --line: #cfcfcf; --orange: #ec7a3c; --tint: #f6f6f6;
+    --shadow: 0, 0, 0;
+    --grain-blend: multiply; --grain: 0.06;
+    /* the links: hairline outlines and badge rings */
+    --hair: rgba(0, 0, 0, 0.05); --ring: rgba(0, 0, 0, 0.22); --badge-icon: #222; --sub: #8a8a8a; --arrow: #bdbdbd;
+    /* the drawing (read by fourier.js) */
+    --draw-ink: rgba(0, 0, 0, 0.85); --draw-ghost: rgba(0, 0, 0, 0.13); --draw-arm: rgba(0, 0, 0, 0.30);
+    --pad: max(24px, env(safe-area-inset-left));
+    color-scheme: light;
+}
+/* dark: near-black page, dark grey cards without outlines, white text, orange only for the accents. It follows the phone's setting unless the
+   toggle has chosen one (data-theme on <html>, see index.html) */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --paper: #060606; --card: #1b1b1b;
+        --ink: #fff; --ink-soft: #8a8a8a; --ghost: #555; --line: #222; --orange: #f0864a; --tint: #242424;
+        --shadow: 0, 0, 0;
+        --grain-blend: screen; --grain: 0;
+        --hair: rgba(255, 255, 255, 0.02); --ring: rgba(255, 255, 255, 0.19); --badge-icon: #ddd; --sub: #707070; --arrow: #4a4a4a;
+        --draw-ink: rgba(255, 255, 255, 0.92); --draw-ghost: rgba(255, 255, 255, 0.16); --draw-arm: rgba(255, 255, 255, 0.32);
+        color-scheme: dark;
+    }
+}
+:root[data-theme="dark"] {
+    --paper: #060606; --card: #1b1b1b;
+    --ink: #fff; --ink-soft: #8a8a8a; --ghost: #555; --line: #222; --orange: #f0864a; --tint: #242424;
+    --shadow: 0, 0, 0;
+    --grain-blend: screen; --grain: 0;
+    --hair: rgba(255, 255, 255, 0.02); --ring: rgba(255, 255, 255, 0.19); --badge-icon: #ddd; --sub: #707070; --arrow: #4a4a4a;
+    --draw-ink: rgba(255, 255, 255, 0.92); --draw-ghost: rgba(255, 255, 255, 0.16); --draw-arm: rgba(255, 255, 255, 0.32);
+    color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+    margin: 0 auto; max-width: 460px; min-height: 100dvh; display: flex; flex-direction: column;
+    padding: env(safe-area-inset-top) var(--pad) max(28px, calc(env(safe-area-inset-bottom) + 16px));
+    font: 600 14px 'Nunito Sans', sans-serif; letter-spacing: 0.02em; color: var(--ink); text-align: center;
+    -webkit-tap-highlight-color: transparent;
+}
+body::after { content: ''; position: fixed; inset: 0; pointer-events: none; opacity: var(--grain); mix-blend-mode: var(--grain-blend);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* the picture: the drawing, where bio.site had the photo. It takes whatever height the name, links and footer leave
+   free, so on tall screens (tablets) those sit at the bottom and the drawing is centred in the space above them.
+   Never shorter than 300px: on short screens (a phone on its side) the page scrolls instead of shrinking the drawing */
+.stage { position: relative; flex: 1 0 auto; min-height: clamp(300px, 46vh, 360px); margin: 0 calc(-1 * var(--pad)); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* the name, left-aligned under the drawing */
+header { text-align: left; }
+
+/* light / dark toggle: a small icon in the top-right corner of the page, over the drawing */
+body { position: relative; }
+.theme { position: absolute; z-index: 1; top: calc(env(safe-area-inset-top) + 10px); right: 8px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
+    background: none; color: var(--ghost); display: grid; place-items: center; cursor: pointer; transition: color .15s, transform .3s; }
+.theme svg { width: 18px; height: 18px; }
+/* the icon is what a tap switches to: the moon in light, the sun in dark */
+.theme .sun, :root[data-scheme="dark"] .theme .moon { display: none; }
+:root[data-scheme="dark"] .theme .sun { display: block; }
+.theme:active { color: var(--orange); transform: rotate(-20deg); }
+.theme:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+@media (hover: hover) { .theme:hover { color: var(--orange); } }
+header > div::before { content: ''; display: block; width: 34px; height: 1px; margin-bottom: 14px; background: var(--orange); }
+.name { margin: 0; font: 900 30px/1 'Fraunces', serif; letter-spacing: 0.02em; }
+.role { margin-top: 10px; font: 600 10.5px 'Nunito Sans', sans-serif; letter-spacing: 0.26em; color: var(--ink-soft); }
+.role span { color: var(--orange); margin: 0 0.3em; }
+
+
+/* the links: white cards in light, hairline outlines in dark, each with a ringed badge */
+nav { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+.link { display: flex; align-items: center; gap: 14px; height: 58px; padding: 0 20px 0 10px; border-radius: 29px; background: var(--card); color: var(--ink); text-decoration: none; text-align: left;
+    box-shadow: inset 0 0 0 1px var(--hair), 0 6px 16px -12px rgba(var(--shadow), .25); transition: background .15s, transform .15s; }
+.link .badge { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--badge-icon); box-shadow: inset 0 0 0 1px var(--ring); font: 800 11px 'Nunito Sans', sans-serif; letter-spacing: 0.02em; }
+.link .badge svg { width: 16px; height: 16px; }
+.link b { flex: 1; font: 600 15px 'Nunito Sans', sans-serif; letter-spacing: 0.05em; }
+.link i { flex: none; width: 12px; height: 12px; background: var(--arrow); transition: background .15s;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M5 1.5H1.5v9h9V7'/%3E%3Cpath d='M7 1h4v4M11 1 5.5 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M5 1.5H1.5v9h9V7'/%3E%3Cpath d='M7 1h4v4M11 1 5.5 6.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.link:active { background: var(--tint); transform: scale(.985); } .link:active i { background: var(--orange); }
+a:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+@media (hover: hover) {
+    .link:hover { background: var(--tint); } .link:hover i { background: var(--orange); }
+}
+
+/* email and the reel: the first pills, their rings orange so they stand apart from the profiles */
+.link .sub { font: 300 10px 'JetBrains Mono', monospace; letter-spacing: 0.04em; color: var(--sub); }
+.link.is-accent .badge { color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange); }
+.link .badge.play::after { content: ''; margin-left: 3px; border-left: 12px solid currentColor; border-top: 7.5px solid transparent; border-bottom: 7.5px solid transparent; }
+
+footer { margin-top: 34px; text-align: left; font: 300 10px 'JetBrains Mono', monospace; letter-spacing: 0.06em; color: var(--ghost); line-height: 2; }
+footer a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+
+header, nav, footer { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+nav { animation-delay: .25s; } footer { animation-delay: .35s; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { header, nav, footer { animation: none; } }
