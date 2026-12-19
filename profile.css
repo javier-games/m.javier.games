@@ -1,0 +1,126 @@
+/* The profile under the links on m.javier.games, in the page's own look (style.css): the same paper, cards,
+   fonts and orange, which marks only what is current. */
+
+/* one line about him, under his name and role, broken where the text says: the script shrinks its type just enough for
+   its widest line to fit the column (fitIntro, index.html) */
+.intro { margin: 14px 0 0; font: 600 15px/1.5 'Nunito Sans', sans-serif; letter-spacing: 0.01em; color: var(--ink); }
+:lang(ja) .role { letter-spacing: 0.14em; }
+:lang(es) .role { letter-spacing: 0.16em; }   /* its longer words on one line on a phone */
+:lang(ja) .intro { letter-spacing: 0.02em; line-height: 1.7; }
+
+/* the language and the light / dark switch: two icons at the right, above the name, level with its orange rule (nudged
+   right so the last icon's stroke lines up with the column's edge). The language icon opens a small card listing the three, each in its own language;
+   the current one orange, with a check. The header stays above the links so the card opens over them. */
+header { position: relative; z-index: 3; }
+header > div { position: relative; }
+.prefs { position: absolute; top: -18px; right: -9px; display: flex; align-items: center; gap: 2px; }
+.prefs .theme { position: static; width: 36px; height: 36px; }
+.prefs .theme svg { width: 17px; height: 17px; }
+.lang-pick { position: relative; }
+.lang-btn { width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ghost); display: grid; place-items: center;
+    cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .15s; }
+.lang-btn svg { width: 18px; height: 18px; }
+.lang-btn[aria-expanded="true"], .lang-btn:active { color: var(--orange); }
+.lang-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+@media (hover: hover) { .lang-btn:hover { color: var(--orange); } }
+.lang-menu { position: absolute; top: calc(100% + 4px); right: 4px; z-index: 5; min-width: 156px; padding: 6px; display: flex; flex-direction: column;
+    border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--hair), 0 14px 30px -14px rgba(var(--shadow), .45);
+    visibility: hidden; opacity: 0; transform: translateY(-4px) scale(.98); transform-origin: calc(100% - 18px) 0;
+    transition: opacity .16s, transform .2s cubic-bezier(.2,.7,.2,1), visibility 0s .2s; }
+.lang-menu.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .16s, transform .2s cubic-bezier(.2,.7,.2,1), visibility 0s; }
+.lang-menu button { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 11px 12px; border: 0; border-radius: 11px;
+    background: none; color: var(--ink); font: 700 13.5px 'Nunito Sans', sans-serif; letter-spacing: 0.02em; text-align: left; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; }
+.lang-menu button[aria-checked="true"] { color: var(--orange); }
+.lang-menu button[aria-checked="true"]::after { content: ''; width: 9px; height: 5px; margin-bottom: 3px; border-left: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(-45deg); }
+.lang-menu button:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
+.lang-menu button:active { background: var(--tint); }
+@media (hover: hover) { .lang-menu button:hover { background: var(--tint); } }
+@media (prefers-reduced-motion: reduce) { .lang-menu, .lang-menu.is-open { transition: none; } }
+
+/* each block: a small spaced label after an orange hairline, like the name's */
+.block { margin-top: 38px; text-align: left; }
+.block h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font: 600 10.5px 'Nunito Sans', sans-serif; letter-spacing: 0.26em;
+    text-transform: uppercase; color: var(--ink-soft); }
+.block h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.block time, .proj .sub { font: 300 10px 'JetBrains Mono', monospace; letter-spacing: 0.04em; color: var(--sub); white-space: nowrap; }
+
+/* experience: one card, the companies down a thin line, a ring for each; the current one's ring orange and filled */
+.exp { list-style: none; margin: 0; padding: 18px 18px 4px; border-radius: 22px; background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--hair), 0 6px 16px -12px rgba(var(--shadow), .25); }
+.co { position: relative; padding: 0 0 18px 24px; }
+.co::before { content: ''; position: absolute; left: 4px; top: 16px; bottom: -2px; width: 1px; background: var(--line); }
+.co:last-child::before { display: none; }
+.co::after { content: ''; position: absolute; left: 0; top: 5px; width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--ring); background: var(--card); }
+.co.is-now::after { background: var(--orange); box-shadow: 0 0 0 3px color-mix(in srgb, var(--orange) 22%, transparent); }
+.co-head { padding-right: 26px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.co-head b { font: 800 15px 'Nunito Sans', sans-serif; letter-spacing: 0.03em; }
+.co-head .where { font: 300 10px 'JetBrains Mono', monospace; letter-spacing: 0.04em; color: var(--sub); }
+.role-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 5px; color: var(--ink-soft); font-size: 13px; }
+.co.is-now .role-row:first-of-type span { color: var(--ink); }
+.co.is-now time { color: var(--orange); }
+
+/* each company's videos: one carousel, grouped by project. A project's name sits above its first video and, while
+   its videos scroll by, stays at the left edge (sticky inside its own group) until the next project pushes it out */
+.co-proj { display: flex; gap: 16px; margin: 12px 0 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    scroll-padding-left: 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.co-proj::-webkit-scrollbar { display: none; }
+/* with a mouse: a grab hand, and while dragging no snapping (the script glides to a video on release) */
+@media (hover: hover) and (pointer: fine) { .co-proj { cursor: grab; } }
+.co-proj.is-drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.co-proj.is-drag .proj { pointer-events: none; }
+.co-proj:empty { display: none; }
+.pgroup { flex: none; display: flex; flex-direction: column; }
+.ptitle { position: sticky; left: 0; align-self: flex-start; margin: 0 0 7px; font: 800 11.5px 'Nunito Sans', sans-serif; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.pitems { display: flex; gap: 10px; }
+.proj { flex: none; width: min(232px, 78vw); scroll-snap-align: start; color: var(--ink); text-decoration: none; }
+.still { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--tint);
+    box-shadow: inset 0 0 0 1px var(--hair); }
+.still img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+.still .play { position: absolute; left: 6px; bottom: 6px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: background .15s; }
+.still .play::after { content: ''; margin-left: 2px; border-left: 7px solid #fff; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+/* under each video only where it plays: post on x, youtube */
+.proj .sub { display: block; margin-top: 5px; font-size: 9px; }
+.proj:active .still img { transform: scale(1.04); } .proj:active .play { background: var(--orange); }
+@media (hover: hover) { .proj:hover .still img { transform: scale(1.04); } .proj:hover .play { background: var(--orange); } }
+/* each company is a button: a tap opens its text and videos below it (one open at a time); a chevron says so */
+.co { padding-bottom: 14px; }
+.co-btn { position: relative; display: block; width: 100%; margin: -6px 0 0; padding: 6px 0; border: 0; background: none; color: inherit;
+    font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; border-radius: 10px; }
+.co-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.chev { position: absolute; right: 2px; top: 11px; width: 8px; height: 8px; border-right: 1.5px solid var(--ghost); border-bottom: 1.5px solid var(--ghost);
+    transform: rotate(45deg); transition: transform .3s, border-color .15s; }
+.co.is-open .chev { transform: translateY(3px) rotate(-135deg); border-color: var(--orange); }
+.co-btn:active .co-head b { color: var(--orange); }
+@media (hover: hover) { .co-btn:hover .co-head b { color: var(--orange); } }
+/* the part that opens: its height eased from none to its own (grid rows 0fr to 1fr), fading in */
+.co-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.2,.7,.2,1); }
+.co-more > div { min-height: 0; overflow: hidden; opacity: 0; transition: opacity .25s; }
+.co.is-open .co-more { grid-template-rows: 1fr; }
+.co.is-open .co-more > div { opacity: 1; transition-delay: .08s; }
+.co-more .where { display: block; margin-top: 12px; font: 300 10px 'JetBrains Mono', monospace; letter-spacing: 0.04em; color: var(--sub); }
+.co-more p { margin: 6px 0 0; font: 600 13px/1.6 'Nunito Sans', sans-serif; letter-spacing: 0.01em; color: var(--ink-soft); }
+.co-more .co-proj { padding-bottom: 6px; }
+@media (prefers-reduced-motion: reduce) { .co-more, .co-more > div { transition: none; } }
+
+/* (where he has worked: dropped, each company gives its city) */
+.places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.places div { padding: 14px 12px; border-radius: 18px; background: var(--card); box-shadow: inset 0 0 0 1px var(--hair); }
+.places b { display: block; font: 800 14px 'Nunito Sans', sans-serif; letter-spacing: 0.03em; margin-bottom: 4px; }
+
+/* the page comes in in order (the script in index.html holds it with is-wait until the fonts are in): the name and
+   text, the links, then the drawing fades in as it starts, then the experience, a company at a time, the stills last */
+html.is-wait :is(header, nav, .stage, .block, footer) { visibility: hidden; animation: none; }
+header { animation-delay: 0s; } nav { animation-delay: .15s; }
+.stage { animation: fade .9s ease-out .55s both; }
+.block { animation: rise .8s cubic-bezier(.2,.7,.2,1) 1s both; }
+.block .co { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(1.05s + var(--n, 0) * .07s); }
+.co:nth-child(2) { --n: 1; } .co:nth-child(3) { --n: 2; } .co:nth-child(4) { --n: 3; } .co:nth-child(5) { --n: 4; }
+footer { animation-delay: 1.3s; }
+@keyframes fade { from { opacity: 0; } }
+/* a still fades in once it has loaded, and not before its turn (is-stills); till then its frame shows, empty */
+.still img, .still .play { opacity: 0; transition: opacity .6s ease-out; }
+.is-stills .proj.is-loaded :is(.still img, .still .play) { opacity: 1; transition-delay: calc(var(--i, 0) * .08s); }
+@media (prefers-reduced-motion: reduce) { .stage, .block, .block .co { animation: none; } .still img, .still .play { opacity: 1; transition: none; } }
